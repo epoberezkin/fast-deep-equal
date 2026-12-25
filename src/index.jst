@@ -10,7 +10,7 @@ module.exports = function equal(a, b) {
   if (a === b) return true;
 
   if (a && b && typeof a == 'object' && typeof b == 'object') {
-    if (a.constructor !== b.constructor && !sameType(a, b)) return false;
+    if (a.constructor !== b.constructor && (typeof a.constructor == 'function' && typeof b.constructor == 'function' || !sameType(a, b))) return false;
 
     var length, i, keys;
     if (Array.isArray(a)) {
