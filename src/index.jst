@@ -10,7 +10,7 @@ module.exports = function equal(a, b) {
   if (a === b) return true;
 
   if (a && b && typeof a == 'object' && typeof b == 'object') {
-    if (a.constructor !== b.constructor) return false;
+    if (a.constructor !== b.constructor && !sameType(a, b)) return false;
 
     var length, i, keys;
     if (Array.isArray(a)) {
@@ -48,8 +48,8 @@ module.exports = function equal(a, b) {
 {{?}}
 
     if (a.constructor === RegExp) return a.source === b.source && a.flags === b.flags;
-    if (a.valueOf !== Object.prototype.valueOf) return a.valueOf() === b.valueOf();
-    if (a.toString !== Object.prototype.toString) return a.toString() === b.toString();
+    if (a.valueOf !== Object.prototype.valueOf && typeof a.valueOf == 'function' && typeof b.valueOf == 'function') return a.valueOf() === b.valueOf();
+    if (a.toString !== Object.prototype.toString && typeof a.toString == 'function' && typeof b.toString == 'function') return a.toString() === b.toString();
 
     keys = Object.keys(a);
     length = keys.length;
@@ -77,3 +77,10 @@ module.exports = function equal(a, b) {
   // true if both NaN, false otherwise
   return a!==a && b!==b;
 };
+
+function sameType(a, b) {
+  var protoA = Object.getPrototypeOf(a);
+  var protoB = Object.getPrototypeOf(b);
+  if (protoA === null || protoB === null) return protoA === protoB;
+  return protoA.constructor === protoB.constructor;
+}

@@ -150,6 +150,18 @@ module.exports = [
         },
         equal: false
       },
+      {
+        description: 'equal maps, one with own `constructor`, are equal',
+        value1: Object.assign(map({a: 1}), {constructor: 0}),
+        value2: map({a: 1}),
+        equal: true
+      },
+      {
+        description: 'not equal maps, one with own `constructor`, are not equal',
+        value1: Object.assign(map({a: 1}), {constructor: 0}),
+        value2: map({a: 2}),
+        equal: false
+      },
     ]
   },
 
@@ -250,6 +262,18 @@ module.exports = [
         },
         equal: false
       },
+      {
+        description: 'equal sets, one with own `constructor`, are equal',
+        value1: Object.assign(set(['a']), {constructor: 0}),
+        value2: set(['a']),
+        equal: true
+      },
+      {
+        description: 'not equal sets, one with own `constructor`, are not equal',
+        value1: Object.assign(set(['a']), {constructor: 0}),
+        value2: set(['b']),
+        equal: false
+      },
     ]
   },
 
@@ -310,6 +334,18 @@ module.exports = [
         description: 'pseudo array and equivalent typed array are not equal',
         value1: {'0': 1, '1': 2, length: 2, constructor: Int32Array},
         value2: new Int32Array([1, 2]),
+        equal: false
+      },
+      {
+        description: 'equal arrays, one with own `constructor`, are equal',
+        value1: Object.assign(new Int32Array([1, 2]), {constructor: 0}),
+        value2: new Int32Array([1, 2]),
+        equal: true
+      },
+      {
+        description: 'not equal arrays, one with own `constructor`, are not equal',
+        value1: Object.assign(new Int32Array([1, 2]), {constructor: 0}),
+        value2: new Int32Array([1, 3]),
         equal: false
       }
     ]
