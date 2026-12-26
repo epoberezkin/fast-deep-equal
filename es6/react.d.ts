@@ -1,2 +1,2 @@
-declare function equal<T>(actual: any, expected: T): actual is T
-export = equal
+declare const equal: (a: any, b: any) => boolean;
+export = equal;
