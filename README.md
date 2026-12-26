@@ -1,7 +1,7 @@
 # fast-deep-equal
 The fastest deep equal with ES6 Map, Set and Typed arrays support.
 
-[![Build Status](https://travis-ci.org/epoberezkin/fast-deep-equal.svg?branch=master)](https://travis-ci.org/epoberezkin/fast-deep-equal)
+[![build](https://github.com/epoberezkin/fast-deep-equal/actions/workflows/build.yml/badge.svg)](https://github.com/epoberezkin/fast-deep-equal/actions/workflows/build.yml)
 [![npm](https://img.shields.io/npm/v/fast-deep-equal.svg)](https://www.npmjs.com/package/fast-deep-equal)
 [![Coverage Status](https://coveralls.io/repos/github/epoberezkin/fast-deep-equal/badge.svg?branch=master)](https://coveralls.io/github/epoberezkin/fast-deep-equal?branch=master)
 
