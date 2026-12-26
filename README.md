@@ -86,9 +86,7 @@ fast-deep-equal package is a part of [Tidelift enterprise subscription](https://
 
 ## Security contact
 
-To report a security vulnerability, please use the
-[Tidelift security contact](https://tidelift.com/security).
-Tidelift will coordinate the fix and disclosure. Please do NOT report security vulnerability via GitHub issues.
+To report a security vulnerability, please use GitHub's ["Report a vulnerability"](https://github.com/epoberezkin/fast-deep-equal/security/advisories/new) button on the Security tab of this repository. Please do NOT report security vulnerabilities via GitHub issues.
 
 
 ## License
