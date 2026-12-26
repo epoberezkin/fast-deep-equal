@@ -79,16 +79,9 @@ npm run benchmark
 __Please note__: this benchmark runs against the available test cases. To choose the most performant library for your application, it is recommended to benchmark against your data and to NOT expect this benchmark to reflect the performance difference in your application.
 
 
-## Enterprise support
-
-fast-deep-equal package is a part of [Tidelift enterprise subscription](https://tidelift.com/subscription/pkg/npm-fast-deep-equal?utm_source=npm-fast-deep-equal&utm_medium=referral&utm_campaign=enterprise&utm_term=repo) - it provides a centralised commercial support to open-source software users, in addition to the support provided by software maintainers.
-
-
 ## Security contact
 
-To report a security vulnerability, please use the
-[Tidelift security contact](https://tidelift.com/security).
-Tidelift will coordinate the fix and disclosure. Please do NOT report security vulnerability via GitHub issues.
+To report a security vulnerability, please use GitHub's ["Report a vulnerability"](https://github.com/epoberezkin/fast-deep-equal/security/advisories/new) button on the Security tab of this repository. Please do NOT report security vulnerabilities via GitHub issues.
 
 
 ## License
