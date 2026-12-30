@@ -37,8 +37,14 @@ To support ES6 Maps, Sets and Typed arrays equality use:
 
 ```javascript
 var equal = require('fast-deep-equal/es6');
-console.log(equal(Int16Array([1, 2]), Int16Array([1, 2]))); // true
+console.log(equal(new Int16Array([1, 2]), new Int16Array([1, 2]))); // true
+console.log(equal(new Set([1]), new Set([2]))); // false
 ```
+
+Use the ES6 build when comparing Map or Set contents: the default build
+can report different Maps or Sets as equal. Map keys and Set elements are
+matched using the native `has` methods (object keys/elements must be the
+same reference); Map values are compared recursively.
 
 To use with React (avoiding the traversal of React elements' _owner
 property that contains circular references and is not needed when
