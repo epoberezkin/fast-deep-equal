@@ -9,6 +9,48 @@ var skipBigIntArray = typeof BigUint64Array == 'undefined';
 
 module.exports = [
   {
+    description: 'enumerable symbol keys',
+    tests: [
+      {
+        description: 'shared symbols with deeply equal values',
+        value1: {[Symbol.for('id')]: {n: 1}},
+        value2: {[Symbol.for('id')]: {n: 1}},
+        equal: true
+      },
+      {
+        description: 'shared symbols with different values',
+        value1: {[Symbol.for('id')]: 1},
+        value2: {[Symbol.for('id')]: 2},
+        equal: false
+      },
+      {
+        description: 'distinct symbols with the same description',
+        value1: {[Symbol('id')]: 1},
+        value2: {[Symbol('id')]: 1},
+        equal: false
+      },
+      {
+        description: 'an extra symbol alongside a string key',
+        value1: {id: 1, [Symbol.for('id')]: 1},
+        value2: {id: 1},
+        equal: false
+      },
+      {
+        description: 'non-enumerable symbols are ignored',
+        value1: Object.defineProperty({}, Symbol.for('id'), {value: 1}),
+        value2: {},
+        equal: true
+      },
+      {
+        description: 'a hidden symbol cannot match an enumerable symbol',
+        value1: Object.defineProperty({}, Symbol.for('id'), {value: 1}),
+        value2: {[Symbol.for('id')]: 1},
+        equal: false
+      }
+    ]
+  },
+
+  {
     description: 'bigint',
     tests: [
       {
