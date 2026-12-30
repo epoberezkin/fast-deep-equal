@@ -24,6 +24,7 @@ ES6 equal (`require('fast-deep-equal/es6')`) also supports:
 - Maps
 - Sets
 - Typed arrays
+- Enumerable symbol keys on plain objects
 
 
 ## Usage

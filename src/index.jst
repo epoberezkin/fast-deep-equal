@@ -74,6 +74,22 @@ module.exports = function equal(a, b) {
       if (!equal(a[key], b[key])) return false;
     }
 
+{{? it.es6 }}
+    var symbols = Object.getOwnPropertySymbols(a);
+    var remaining = 0;
+    for (i = symbols.length; i-- !== 0;) {
+      var symbol = symbols[i];
+      if (!objectPrototype.propertyIsEnumerable.call(a, symbol)) continue;
+      if (!objectPrototype.propertyIsEnumerable.call(b, symbol) || !equal(a[symbol], b[symbol])) return false;
+      remaining++;
+    }
+
+    symbols = Object.getOwnPropertySymbols(b);
+    for (i = symbols.length; i-- !== 0;)
+      if (objectPrototype.propertyIsEnumerable.call(b, symbols[i])) remaining--;
+    if (remaining !== 0) return false;
+{{?}}
+
     return true;
   }
 
