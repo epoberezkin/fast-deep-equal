@@ -313,6 +313,48 @@ module.exports = [
         equal: false
       }
     ]
+  },
+
+  {
+    description: 'DataViews',
+    tests: [
+      {
+        description: 'two empty DataViews are equal',
+        value1: dataView([]),
+        value2: dataView([]),
+        equal: true
+      },
+      {
+        description: 'equal DataViews',
+        value1: dataView([1, 2, 3]),
+        value2: dataView([1, 2, 3]),
+        equal: true
+      },
+      {
+        description: 'not equal DataViews (different byte)',
+        value1: dataView([1, 2, 3]),
+        value2: dataView([1, 9, 3]),
+        equal: false
+      },
+      {
+        description: 'not equal DataViews (different length)',
+        value1: dataView([1, 2]),
+        value2: dataView([1, 2, 3]),
+        equal: false
+      },
+      {
+        description: 'equal DataViews with different offsets',
+        value1: dataView([9, 1, 2], 1),
+        value2: dataView([1, 2]),
+        equal: true
+      },
+      {
+        description: 'DataView and equivalent typed array are not equal',
+        value1: dataView([1]),
+        value2: new Uint8Array([1]),
+        equal: false
+      }
+    ]
   }
 ];
 
@@ -336,4 +378,10 @@ function set(arr, Class) {
 
 function mySet(arr) {
   return set(arr, MySet);
+}
+
+function dataView(bytes, offset) {
+  var buffer = new ArrayBuffer(bytes.length);
+  new Uint8Array(buffer).set(bytes);
+  return new DataView(buffer, offset);
 }
