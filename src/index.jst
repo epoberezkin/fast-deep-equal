@@ -42,6 +42,13 @@ module.exports = function equal(a, b) {
     }
 
     if (ArrayBuffer.isView(a) && ArrayBuffer.isView(b)) {
+      if (a instanceof DataView && b instanceof DataView) {
+        if (a.byteLength !== b.byteLength) return false;
+        for (i = a.byteLength; i-- !== 0;)
+          if (a.getUint8(i) !== b.getUint8(i)) return false;
+        return true;
+      }
+      if (a instanceof DataView || b instanceof DataView) return false;
       length = a.length;
       if (length != b.length) return false;
       for (i = length; i-- !== 0;)
