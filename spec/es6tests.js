@@ -275,6 +275,30 @@ module.exports = [
         equal: true
       },
       {
+        description: 'matching NaN values in Float32Array',
+        value1: new Float32Array([1, NaN]),
+        value2: new Float32Array([1, NaN]),
+        equal: true
+      },
+      {
+        description: 'matching NaN values in Float64Array',
+        value1: new Float64Array([NaN, 2]),
+        value2: new Float64Array([NaN, 2]),
+        equal: true
+      },
+      {
+        description: 'NaN and a number in Float32Array',
+        value1: new Float32Array([NaN]),
+        value2: new Float32Array([0]),
+        equal: false
+      },
+      {
+        description: 'different numbers before matching NaN values',
+        value1: new Float64Array([1, NaN]),
+        value2: new Float64Array([2, NaN]),
+        equal: false
+      },
+      {
         description: 'equal BigUint64Array arrays',
         value1: skipBigIntArray || new BigUint64Array(['1', '2', '3']),
         value2: skipBigIntArray || new BigUint64Array(['1', '2', '3']),
